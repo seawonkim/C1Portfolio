@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { site, webProjects } from "@/data/projects";
 import CardImage from "./CardImage";
+import CategoryNav from "./CategoryNav";
 import styles from "./Desk.module.css";
 
 const NAME = ["SEAWON", "KIM"];
@@ -20,6 +21,7 @@ const MESS_WIDE = [
   { x: 0.35, y: 0.56, r: -5 },
   { x: 0.6, y: 0.63, r: 6 },
   { x: 0.82, y: 0.54, r: -4 },
+  { x: 0.5, y: 0.47, r: 2 },
 ];
 const MESS_NARROW = [
   { x: 0.02, y: 0.34, r: -6 },
@@ -30,6 +32,7 @@ const MESS_NARROW = [
   { x: 0.34, y: 0.63, r: -3 },
   { x: 0.04, y: 0.7, r: 6 },
   { x: 0.5, y: 0.69, r: -5 },
+  { x: 0.28, y: 0.76, r: 2 },
 ];
 
 // Washi tape colors, angles and positions, one per piece (repeats if there are more pieces)
@@ -43,7 +46,7 @@ const TAPES = [
   { color: "rgba(166, 210, 80, 0.78)", rot: -3, x: 10 },
 ];
 
-const TIDY_TILT = [-2, 1.5, -1, 2, -1.5, 1, -2.5, 1.5];
+const TIDY_TILT = [-2, 1.5, -1, 2, -1.5, 1, -2.5, 1.5, -1];
 
 const SPOT_MS = 5000;
 
@@ -186,10 +189,14 @@ export default function Desk() {
         const imgH = Math.min((spotW - pad * 2) / ratio, availH * 0.55);
         const spotH = imgH + pad * 2 + labelH;
         spot = { x: (W - spotW) / 2, y: top, w: spotW, imgH };
-        const rows = rowsFor(4);
         const gridTop = top + spotH + 14;
-        const cols = Math.max(...rows);
-        scale = Math.min((W - 32 - gap * (cols - 1)) / cols / base.w, (bottom - gridTop - gap * (rows.length - 1)) / rows.length / base.h);
+        // Use whichever row split (up to 4 or up to 5 across) gives the bigger prints
+        const fit = (rows) => {
+          const cols = Math.max(...rows);
+          return Math.min((W - 32 - gap * (cols - 1)) / cols / base.w, (bottom - gridTop - gap * (rows.length - 1)) / rows.length / base.h);
+        };
+        const rows = [rowsFor(4), rowsFor(5)].reduce((a, b) => (fit(b) > fit(a) ? b : a));
+        scale = fit(rows);
         const cw = base.w * scale;
         const ch = base.h * scale;
         rows.forEach((size, r) => {
@@ -444,6 +451,7 @@ export default function Desk() {
         <Link href="/" className={styles.mark}>
           <span>{site.name}</span>
         </Link>
+        <CategoryNav className={styles.cats} />
         <div className={styles.topRight}>
           <a href="#work" className={`${styles.scrollCue} ${styles.topOnly}`}>
             See projects <span aria-hidden="true">↓</span>
@@ -495,7 +503,7 @@ export default function Desk() {
             p.video ? (
               <video
                 key={p.title}
-                src={p.video}
+                src={i === spot || i === prevSpot ? p.video : undefined}
                 poster={p.image}
                 className={mediaClass(i)}
                 autoPlay

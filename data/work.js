@@ -30,11 +30,11 @@ const ratRows = (...items) =>
 
 // Animated GIFs from the original Saligia page (saved in public/work/saligia).
 const SAL_GIF = {
-  gluttony: "gluttony.gif",
-  greed: "greed.gif",
-  envy: "envy.gif",
-  merry: "merry.gif",
-  merryRunning: "merry-running.gif",
+  gluttony: "gluttony.webp",
+  greed: "greed.webp",
+  envy: "envy.webp",
+  merry: "merry.webp",
+  merryRunning: "merry-running.webp",
   sprite1: "sprite-1.gif",
   sprite2: "sprite-2.gif",
   sprite3: "sprite-3.gif",
@@ -89,6 +89,7 @@ const mbs = (key) => `/work/memory-bubble-store/${MBS_LOCAL[key]}`;
 const PJP = (file) => `/work/project-jam-plant/${file}`;
 
 const ITP = (file) => `/work/itp-camp/${file}`;
+const ILL = (file) => `/work/illustration/${file}`;
 const EIS = (file) => `/work/experience-in-space/${file}`;
 const EVA = (file) => `/work/eva-terminal/${file}`;
 const EVA_SCREEN = EVA("screen.jpg");
@@ -277,7 +278,7 @@ export const work = [
       {
         title: "Animation",
         text: "The animated sequence from the game.",
-        rows: [img(PJP("animation.gif"), "Project Jam Plant animation")],
+        rows: [img(PJP("animation.webp"), "Project Jam Plant animation")],
       },
       {
         title: "Rooms & Map",
@@ -470,6 +471,59 @@ export const work = [
         title: "More Characters",
         text: "Other characters sculpted and rendered with the same workflow.",
         rows: [loops(ITP("moth.mp4"), ITP("alien.mp4"), ITP("bedtime.mp4"))],
+      },
+    ],
+    next: "illustration",
+  },
+  {
+    slug: "illustration",
+    title: "Illustration",
+    subtitle: "Digital paintings, picture books and prints",
+    color: "#dfe6ff",
+    accent: "#e2468f",
+    hero: { src: ILL("chinatown.jpg"), alt: "A busy, lantern-lit Chinatown street at night" },
+    meta: [
+      { label: "Type", value: "Personal & competition work" },
+      { label: "Mediums", value: "Digital painting, printmaking" },
+      { label: "Tools", value: "Procreate, Photoshop" },
+    ],
+    tags: ["Illustration", "Picture book", "Printmaking", "Storytelling"],
+    intro: [
+      "A collection of my illustration work: story-driven digital paintings, fairy tale scenes, a children\x27s picture book and printmaking.",
+      "Across all of it I care about color, mood and small details that make a viewer stay a little longer in the scene.",
+    ],
+    sections: [
+      {
+        title: "Story Scenes",
+        text: "Character-led paintings, each built around a single moment in a story.",
+        rows: [
+          img(ILL("the-guest.jpg"), "The Guest: a woman surrounded by goldfish bags as a visitor waits at the door"),
+          cols(ILL("midnight.jpg"), ILL("whale.jpg")),
+        ],
+      },
+      {
+        title: "Fairy Tales",
+        text: "Familiar tales, retold through my own color and composition.",
+        rows: [img(ILL("cinderella.jpg"), "Cinderella\x27s carriage racing across a moonlit lake"), img(ILL("kismet.jpg"), "Kismet")],
+      },
+      {
+        title: "Children\x27s Picture Book",
+        text: "Spreads from a picture book about a small dog and its everyday adventures at home.",
+        rows: [
+          cols(ILL("book-1.jpg"), ILL("book-2.jpg")),
+          cols(ILL("book-3.jpg"), ILL("book-4.jpg")),
+          cols(ILL("book-9.jpg"), ILL("book-10.jpg")),
+        ],
+      },
+      {
+        title: "Worlds & Places",
+        text: "Environments full of things to discover, from a festival street to a flooded sci-fi corridor.",
+        rows: [img(ILL("chinatown.jpg"), "Chinatown street at night"), img(ILL("corridor.jpg"), "Sci-fi corridor")],
+      },
+      {
+        title: "Prints & Editorial",
+        text: "A two-color print for Messages & Multiples, and an editorial piece on temperance and gluttony.",
+        rows: [cols(ILL("inner-realm.jpg"), ILL("temperance-gluttony.jpg"))],
       },
     ],
     next: "ratronics",

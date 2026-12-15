@@ -1,0 +1,190 @@
+.page {
+  --bg: #f6f4ef;
+  --ink: #1e1c24;
+  --muted: #5f5c68;
+  --line: rgba(30, 28, 36, 0.07);
+  --cat: #ffd84d;
+
+  min-height: 100vh;
+  color: var(--ink);
+  /* Same faint graph-paper grid as the project pages */
+  background-color: var(--bg);
+  background-image: linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* ---------- Top bar ---------- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 24px;
+  background: var(--bg);
+  border-bottom: 3px solid var(--ink);
+}
+
+.home {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  white-space: nowrap;
+}
+
+.back {
+  padding: 8px 16px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 14px;
+  background: #fff;
+  white-space: nowrap;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.back:hover {
+  background: var(--cat);
+  transform: translateY(-1px);
+}
+
+/* ---------- Heading ---------- */
+.main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: clamp(40px, 7vw, 88px) 24px 96px;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 40px;
+  margin-bottom: clamp(36px, 5vw, 64px);
+}
+
+.title {
+  font-family: var(--font-kinetic), system-ui, sans-serif;
+  font-variation-settings: "wght" 800, "wdth" 125;
+  /* Scales with the screen so the longest name ("Illustration") always fits on one line */
+  font-size: clamp(32px, 8.4vw, 124px);
+  line-height: 0.85;
+  text-transform: uppercase;
+  /* Highlighter stroke in the category color */
+  background: linear-gradient(transparent 62%, var(--cat) 62%, var(--cat) 92%, transparent 92%);
+  padding: 0 6px;
+}
+
+.blurb {
+  max-width: 38ch;
+  font-size: clamp(16px, 1.5vw, 19px);
+  color: var(--muted);
+}
+
+/* ---------- Project cards (polaroid style, like the home page) ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(28px, 4vw, 52px);
+  list-style: none;
+}
+
+.card {
+  display: block;
+  padding: 12px 12px 18px;
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  box-shadow: 8px 8px 0 var(--project);
+  transform: rotate(var(--tilt));
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+  transform: rotate(0deg) translateY(-4px);
+  box-shadow: 12px 12px 0 var(--cat);
+}
+
+.media {
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--project);
+}
+
+.media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.card:hover .media img {
+  transform: scale(1.04);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 16px 6px 0;
+}
+
+.cardTitle {
+  font-family: var(--font-kinetic), system-ui, sans-serif;
+  font-variation-settings: "wght" 800, "wdth" 110;
+  font-size: clamp(24px, 2.6vw, 34px);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.cta {
+  margin-top: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 860px) {
+  .topbar {
+    flex-wrap: wrap;
+    padding: 10px 16px;
+  }
+
+  .menu {
+    order: 3;
+    width: 100%;
+  }
+}
+
+@media (max-width: 700px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    box-shadow: 6px 6px 0 var(--project);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .media img {
+    transition: none;
+  }
+}

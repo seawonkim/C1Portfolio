@@ -27,13 +27,24 @@ export const webProjects = [
     link: "/work/ratronics",
   },
   {
+    title: "Illustration",
+    tag: "Paintings, picture books & prints",
+    image: "/work/illustration/chinatown.jpg",
+    more: [
+      "/work/illustration/the-guest.jpg",
+      "/work/illustration/cinderella.jpg",
+      "/work/illustration/book-3.jpg",
+    ],
+    link: "/work/illustration",
+  },
+  {
     title: "Saligia",
     tag: "Thesis · Game concept art",
     image: "/work/saligia/title.jpg",
     more: [
-      "/work/saligia/envy.gif",
-      "/work/saligia/greed.gif",
-      "/work/saligia/gluttony.gif",
+      "/work/saligia/card-envy.webp",
+      "/work/saligia/card-greed.webp",
+      "/work/saligia/card-gluttony.webp",
     ],
     link: "/work/saligia",
   },
@@ -71,7 +82,7 @@ export const webProjects = [
     title: "LG Wonder Box",
     tag: "3D animation",
     image: "/projects/lg-wonder-box.webp",
-    video: "/projects/lg-wonder-box.mp4",
+    video: "/projects/lg-wonder-box-card.mp4",
     link: "/work/lg-wonder-box",
   },
   {

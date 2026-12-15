@@ -447,3 +447,16 @@
   width: 100%;
   height: auto;
 }
+
+/* Category menu in the top bar drops to its own row on smaller screens */
+@media (max-width: 860px) {
+  .topbar {
+    flex-wrap: wrap;
+    padding: 10px 16px;
+  }
+
+  .menu {
+    order: 3;
+    width: 100%;
+  }
+}

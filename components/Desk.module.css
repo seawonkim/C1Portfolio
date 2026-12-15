@@ -759,3 +759,39 @@
     gap: 6px 18px;
   }
 }
+
+/* ---------- Category menu in the top bar ---------- */
+.cats {
+  margin-right: auto;
+  margin-left: 20px;
+}
+
+/* Medium screens: drop "See projects" so the menu has room */
+@media (min-width: 701px) and (max-width: 1180px) {
+  .scrollCue.topOnly {
+    display: none;
+  }
+
+  .intro {
+    top: 74px;
+  }
+}
+
+/* Phones: the menu gets its own row under the name mark, and the big name moves down to make room */
+@media (max-width: 700px) {
+  .top {
+    flex-wrap: wrap;
+    row-gap: 6px;
+    padding: 12px 12px 0;
+  }
+
+  .cats {
+    order: 3;
+    width: 100%;
+    margin: 0;
+  }
+
+  .intro {
+    top: 96px;
+  }
+}

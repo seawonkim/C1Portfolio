@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getWork } from "@/data/work";
 import { site } from "@/data/projects";
+import LazyVideo from "./LazyVideo";
 import styles from "./Featured.module.css";
 
 // The projects previewed when you scroll down the home page, in order.
@@ -8,8 +9,8 @@ import styles from "./Featured.module.css";
 const FEATURED = [
   { slug: "ratronics" },
   { slug: "experience-in-space", image: "/work/experience-in-space/color-room.jpg" },
-  { slug: "lg-wonder-box", video: "/projects/lg-wonder-box.mp4" },
-  { slug: "saligia", image: "/work/saligia/greed.gif" },
+  { slug: "lg-wonder-box", video: "/projects/lg-wonder-box-card.mp4" },
+  { slug: "saligia", image: "/work/saligia/card-greed.webp" },
   { slug: "memory-bubble-store", image: "/work/memory-bubble-store/mbs_image4.jpg" },
 ];
 
@@ -41,7 +42,7 @@ export default function Featured() {
             >
               <Link href={`/work/${project.slug}`} className={styles.media} aria-label={`View ${project.title}`}>
                 {video ? (
-                  <video src={video} poster={project.hero.src} autoPlay muted loop playsInline preload="metadata" aria-hidden="true" />
+                  <LazyVideo src={video} poster={project.hero.src} />
                 ) : (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={image || project.hero.src} alt="" loading="lazy" />
@@ -82,7 +83,7 @@ export default function Featured() {
           {POSTS.map((post) => (
             <li key={post.video}>
               <a href={post.href || `https://www.instagram.com/${site.instagram}/`} target="_blank" rel="noopener noreferrer" className={styles.post}>
-                <video src={post.video} poster={post.poster} autoPlay muted loop playsInline preload="metadata" aria-hidden="true" />
+                <LazyVideo src={post.video} poster={post.poster} />
                 <span className={styles.postLabel}>{post.label}</span>
               </a>
             </li>

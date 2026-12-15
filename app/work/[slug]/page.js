@@ -2,6 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getWork, work } from "@/data/work";
 import { site } from "@/data/projects";
+import LazyVideo from "@/components/LazyVideo";
+import CategoryNav from "@/components/CategoryNav";
 import styles from "./work.module.css";
 
 // Only the slugs listed in data/work.js exist; anything else is a 404.
@@ -66,7 +68,7 @@ function Row({ row }) {
           <figure key={item.src} className={styles.frame}>
             {/\.(mp4|mov|webm)$/i.test(item.src) ? (
               // Short silent clips play on a loop, like moving images
-              <video src={item.src} autoPlay muted loop playsInline preload="metadata" aria-hidden="true" />
+              <LazyVideo src={item.src} />
             ) : (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={item.src} alt={item.alt || ""} loading="lazy" />
@@ -96,6 +98,7 @@ export default async function WorkPage({ params }) {
         <Link href="/" className={styles.home}>
           {site.name}
         </Link>
+        <CategoryNav className={styles.menu} />
         <Link href="/" className={styles.back}>
           ← Back to the web
         </Link>
